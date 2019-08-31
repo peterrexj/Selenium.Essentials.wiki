@@ -10,6 +10,7 @@ You need to know
 # Install
 
 Install the nuget package against your working project
+
 `nuget install Selenium.Essentials`
 
 # Refer the namespace
