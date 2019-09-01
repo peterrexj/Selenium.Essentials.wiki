@@ -15,18 +15,7 @@ The below is the list of controls available and that can be mapped to what you s
 
 Every control inherits from the BaseControl, which means, every control will have all the properties of the base control and it has the definition for the common default functionality that an element requires. Here are some of them
 
-| Properties      | Properties             | Methods                    | Methods       |  
-| -------------   | -----------------------|--------------------------- |---------------|
-| `IsReadonly`    | `Value`                | `GetAttribute(string)`     | `ScrollTo()`  | 
-| `IsDisabled`    | `Text`         	   | `Click()`                  | `Clear()`     |
-| `IsEnabled`     | `ElementId`            | `WaitAndClick(int)`        | `Highlight()` |
-| `IsVisible`     | `Class`                | `ScrollAndClick()`         |               |
-| `CssDisplayed`  | `Classes`              | `ClickByJsScript()`        |               |
-| `IsDisplayed`   | `Driver`               | `WaitClickAndIgnoreError()`|               |
-| `IsHidden`      | `RawElement`           | `SendKeys()`               |               |
-| `Exists`        | `ParentControl`        | `SendEnter()`              |               |
-| `XpathSelector` | `ParentRawElement`     | `SendTab()`                |               |
-| `By`            |                        | `SetFocusByJavascript()`   |               |
+<img src="https://github.com/peterrexj/Selenium.Essentials/blob/master/docs/resources/images/Selenium%20Essentials/Slide4.PNG" />
 
 It also contains definition for the different wait operations. Combination of these waits can help to avoid System.Thread.Sleep(..). 
 
