@@ -11,7 +11,7 @@ To overcome some of the usual problems, the new controls clearly differentiates 
 # New Controls
 The below is the list of controls available and that can be mapped to what you see in the web page.
 
-<img src="https://github.com/peterrexj/Selenium.Essentials/blob/master/docs/resources/images/Selenium%20Essentials/Slide3.PNG" height="500" />
+<img src="https://github.com/peterrexj/Selenium.Essentials/blob/master/docs/resources/images/Selenium%20Essentials/Slide3.PNG" />
 
 Every control inherits from the BaseControl, which means, every control will have all the properties of the base control and it has the definition for the common default functionality that an element requires. Here are some of them
 
