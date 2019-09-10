@@ -17,8 +17,32 @@ Every control inherits from the BaseControl, which means, every control will hav
 
 <img src="https://github.com/peterrexj/Selenium.Essentials/blob/master/docs/resources/images/Selenium%20Essentials/Slide4.PNG" />
 
-It also contains definition for the different wait operations. Combination of these waits can help to avoid System.Thread.Sleep(..). 
+## Wait Operations
 
+Wait operations are the most important aspect of Web or Mobile automation. Properly managing wait operations on the elements leads to the consistent execution of the automation scripts without failure. Try not to use Thread.Sleep(..) in your application and usage of Sleep(..) can be avoided by mixing wait operations in your script. 
 
+You can wait until an element goes invisible before you continue with the next operation. For example, clicking on a button which makes a ajax request that bring up spinner or wait control visible in the page, and now you can wait for that spinner control to go invisible before you continue with the next operation. Having Thread.Sleep(..) is a static wait and degrades your script performance. 
 
+Every control comes with the below default wait operation and returns **bool** if the condition was met. 
+
+<img src="https://github.com/peterrexj/Selenium.Essentials/blob/master/docs/resources/presentations/Selenium%20Essentials/Slide5.PNG" />
+
+### Override default wait operations (optional)
+_**waitTimeSec (int)**_: Is the total amount of time to wait. By default, all wait operations wait against the default wait period set during the load (which can be changed on the test initialization) `SeAppConfig.DefaultTimeoutWaitPeriodInSeconds` . Override this parameter to wait for less or more time depending on your scenario. For example, you can wait for 2 seconds in certain operations and continue if you don’t find or you can wait for 180 seconds on a spinner to go invisible which takes more time during submit operations.
+
+_**throwExceptionWhenNotFound (bool)**_: Determines whether to throw an exception if the condition was not met during the waiting process and the default is set to `true`. For example, for a scenario, when you want to see if the element is visible and then click only if available by not throwing an exception if not found. 
+
+```c#
+if (_element.WaitUntilElementVisible(waitTimeSec: 2, throwExceptionWhenNotFound: false)) {
+	element.Click();
+}
+```
+
+_**errorMessage (string)**_: Custom message to throw when the wait operation fails to meet the condition. This can be used as an assertion for the wait operation and will help in debugging and is always a good practice to use the proper message for all your wait operations in the scripts.
+
+```c#
+_element.WaitUntilElementVisible(waitTimeSec: 10, errorMessage: “The Login button was not visible is the UI, make sure the element is displayed to proceed with the automation”);
+```
+
+The above line will throw an exception if the element is not visible, but instead of throwing the default error message from Selenium, you will get “_The Login button was not visible is the UI, make sure the element is displayed to proceed with the automation_” and will help in the investigating your script failure from the CI CD pipelines and make your life easier.
 
