@@ -46,7 +46,7 @@ _element.WaitUntilElementVisible(waitTimeSec: 10, errorMessage: “The Login but
 
 The above line will throw an exception if the element is not visible, but instead of throwing the default error message from Selenium, you will get “_The Login button was not visible is the UI, make sure the element is displayed to proceed with the automation_” and will help in the investigating your script failure from the CI CD pipelines and make your life easier.
 
-### Table Control
+## Table Control
 The TableControl class is a part of the Selenium.Essentials namespace and extends the BaseControl class. It's designed to provide a set of methods and properties to interact with HTML tables in a web page when using Selenium WebDriver for automated testing.
 Key features of the TableControl class include:
 * Loading and Waiting: It provides a WaitForTableLoadComplete method to wait until a table is fully loaded on a webpage. It also has a LoadWaitingSelector property to specify a loading spinner or similar element.
@@ -80,7 +80,7 @@ private TableControl _countryTable => new (_driver, By.CssSelector("table.sortab
  franceLink01.WaitAndClick(); //with any of the above option you perform other operations and in this case its waiting and clicking on the link
  WikiListPage._userTable.Click(francePosition, "Common and formal names", By.TagName("a")); //directly performing action on the element within a table cell found by a tag name or using any custom selector
 ```
-### CollectionControl 
+## CollectionControl 
 The CollectionControl class in the Selenium.Essentials namespace is a part of a Selenium WebDriver framework for automating browser actions. This class extends the BaseControl class and is used to interact with a collection of web elements on a webpage.
 Here's a brief summary of its key features:
 * Constructor: The class has multiple constructors that allow you to create a CollectionControl with different parameters. You can pass in a WebDriver instance, a selector (By), a parent control, a description, and flags for first available and excluding ID checks for XPath calculation. You can also pass in custom scroll actions.
