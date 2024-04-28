@@ -46,3 +46,37 @@ _element.WaitUntilElementVisible(waitTimeSec: 10, errorMessage: “The Login but
 
 The above line will throw an exception if the element is not visible, but instead of throwing the default error message from Selenium, you will get “_The Login button was not visible is the UI, make sure the element is displayed to proceed with the automation_” and will help in the investigating your script failure from the CI CD pipelines and make your life easier.
 
+### Table Control
+The TableControl class is a part of the Selenium.Essentials namespace and extends the BaseControl class. It's designed to provide a set of methods and properties to interact with HTML tables in a web page when using Selenium WebDriver for automated testing.
+Key features of the TableControl class include:
+* Loading and Waiting: It provides a WaitForTableLoadComplete method to wait until a table is fully loaded on a webpage. It also has a LoadWaitingSelector property to specify a loading spinner or similar element.
+* Row and Column Counting: It has properties like RowCount, ColumnCount, and TotalColumns to get the number of rows and columns in the table.
+* Cell and Row Access: It provides methods like Item, Row, and Click to interact with specific cells or rows in the table.
+* Column Name Mapping: It maintains a cache of column names and their positions in the table for quick access.
+* Data Extraction: It provides methods like GetColumnValues and GetRowPosition to extract data from the table.
+* Element Interaction: It provides methods like Click, ClickByText, Set to interact with elements in the table.
+* Header, Body, and Footer Access: It provides methods like GetHeaderControl, GetBodyControl, and GetFooterControl to interact with specific parts of the table.
+This class is a powerful tool for automating interactions with complex HTML tables during web testing.
+
+The example below is from Wikipedia and using a page which has list of countries. The objective is to find country "France" and click on the link (navigate) from a table on that page
+
+Assumption:
+* using PageObjectModel and the page contains the Table control
+* the control is private and should control its operations using public methods (following page object model)
+* each operation(s) in the below example should be encapsulated into its own methods
+* this is the page used in the example https://en.wikipedia.org/wiki/List_of_sovereign_states
+```c#
+private TableControl _countryTable => new (_driver, By.CssSelector("table.sortable.wikitable.jquery-tablesorter"));
+```
+* even though the above example shows private control, the below code works as it was converted to public, but please use private and appropriate methods for specific actions
+```c#
+ WikiListPage._userTable.WaitForTableLoadComplete(); //waits for the table to complete its loading and appear (can be overriden)
+ var colNames = WikiListPage._userTable.ColumnNames; //get the list of column names
+ var francePosition = WikiListPage._userTable.GetRowPosition("Common and formal names", "France – French Republic", exactMatch: false); //find the position of the France with exact match is false, the reason being it has whitespaces before and after the text
+ var franceLink01 = WikiListPage._userTable.GetBodyControl<WebControl>("Common and formal names", francePosition, "//a"); //one of the option to get a control on the France link using xapth
+ var franceLink02 = WikiListPage._userTable.Item(francePosition, "Common and formal names", By.TagName("a")); //another option to get a control reference using any selector and in this case by tag name
+ var franceLink03 = WikiListPage._userTable.Item<Link>(francePosition, "Common and formal names", By.TagName("a")); //another option
+
+ franceLink01.WaitAndClick(); //with any of the above option you perform other operations and in this case its waiting and clicking on the link
+ WikiListPage._userTable.Click(francePosition, "Common and formal names", By.TagName("a")); //directly performing action on the element within a table cell found by a tag name or using any custom selector
+```
