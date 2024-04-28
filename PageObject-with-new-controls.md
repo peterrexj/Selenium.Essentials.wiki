@@ -46,6 +46,18 @@ _element.WaitUntilElementVisible(waitTimeSec: 10, errorMessage: “The Login but
 
 The above line will throw an exception if the element is not visible, but instead of throwing the default error message from Selenium, you will get “_The Login button was not visible is the UI, make sure the element is displayed to proceed with the automation_” and will help in the investigating your script failure from the CI CD pipelines and make your life easier.
 
+1.	WaitUntilElementEnabled: This method waits until the element is enabled. It throws an exception if the condition is not met within the specified time.
+2.	WaitUntilElementVisible: This method waits until the element is visible. It throws an exception if the condition is not met within the specified time.
+3.	WaitUntilElementExists: This method waits until the element exists. It throws an exception if the condition is not met within the specified time.
+4.	WaitUntilElementCssDisplayed: This method waits until the element is displayed according to CSS (i.e., display: none is not applied). It throws an exception if the condition is not met within the specified time.
+5.	WaitUntilElementInvisible: This method waits until the element is not visible. It throws an exception if the condition is not met within the specified time.
+6.	WaitUntilElementClickable: This method waits until the element is clickable. It throws an exception if the condition is not met within the specified time.
+7.	WaitUntilElementTextTrimEquals: This method waits until the trimmed text of the element equals the specified text. It throws an exception if the condition is not met within the specified time.
+8.	WaitUntilElementTextStartsWith: This method waits until the trimmed text of the element starts with the specified text. It throws an exception if the condition is not met within the specified time.
+9.	WaitUntilElementTextContains: This method waits until the text of the element contains the specified text. It throws an exception if the condition is not met within the specified time.
+10.	WaitUntilElementHasSomeText: This method waits until the element has some text. It throws an exception if the condition is not met within the specified time.
+Each of these methods has an overload that allows you to specify the total amount of time to wait (in seconds) to meet the condition. If the condition is not met within this time, the method will either return false or throw an exception, depending on the value of the throwExceptionWhenNotFound parameter.
+
 ## Table Control
 The TableControl class is a part of the Selenium.Essentials namespace and extends the BaseControl class. It's designed to provide a set of methods and properties to interact with HTML tables in a web page when using Selenium WebDriver for automated testing.
 Key features of the TableControl class include:
