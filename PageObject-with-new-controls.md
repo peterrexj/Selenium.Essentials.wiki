@@ -46,16 +46,37 @@ _element.WaitUntilElementVisible(waitTimeSec: 10, errorMessage: “The Login but
 
 The above line will throw an exception if the element is not visible, but instead of throwing the default error message from Selenium, you will get “_The Login button was not visible is the UI, make sure the element is displayed to proceed with the automation_” and will help in the investigating your script failure from the CI CD pipelines and make your life easier.
 
-1.	WaitUntilElementEnabled: This method waits until the element is enabled. It throws an exception if the condition is not met within the specified time.
-2.	WaitUntilElementVisible: This method waits until the element is visible. It throws an exception if the condition is not met within the specified time.
-3.	WaitUntilElementExists: This method waits until the element exists. It throws an exception if the condition is not met within the specified time.
-4.	WaitUntilElementCssDisplayed: This method waits until the element is displayed according to CSS (i.e., display: none is not applied). It throws an exception if the condition is not met within the specified time.
-5.	WaitUntilElementInvisible: This method waits until the element is not visible. It throws an exception if the condition is not met within the specified time.
-6.	WaitUntilElementClickable: This method waits until the element is clickable. It throws an exception if the condition is not met within the specified time.
-7.	WaitUntilElementTextTrimEquals: This method waits until the trimmed text of the element equals the specified text. It throws an exception if the condition is not met within the specified time.
-8.	WaitUntilElementTextStartsWith: This method waits until the trimmed text of the element starts with the specified text. It throws an exception if the condition is not met within the specified time.
-9.	WaitUntilElementTextContains: This method waits until the text of the element contains the specified text. It throws an exception if the condition is not met within the specified time.
-10.	WaitUntilElementHasSomeText: This method waits until the element has some text. It throws an exception if the condition is not met within the specified time.
+1. **RetryFindElement**: This method attempts to find an element on the page, retrying a specified number of times if the element is not found. It throws an exception if the element is not found after all retries.
+2. **RetryFindElements**: Similar to RetryFindElement, but this method attempts to find multiple elements on the page.
+3. **QuickFindElement**: This method attempts to quickly find an element on the page, retrying a few times if the element is not found.
+4. **Click**: This method clicks on the element. If the element is disabled or does not exist, it throws an exception.
+5. **DoubleClick**: This method double-clicks on the element.
+6. **WaitAndClick**: This method waits for a specified amount of time and then clicks on the element.
+7. **ScrollAndClick**: This method scrolls to the element and then clicks on it.
+8. **ClickByJsScript**: This method clicks on the element using JavaScript.
+9. **WaitClickTillElementGoesInvisible**: This method waits for the element to be visible, clicks on it, and then waits until the element goes invisible.
+10. **WaitClickAndIgnoreError**: This method waits for the element to be visible and then clicks on it, ignoring any exceptions that occur.
+11. **SendKeys**: This method sends the specified text to the element.
+12. **SendEnter**: This method sends the Enter key to the element.
+13. **SendTab**: This method sends the Tab key to the element.
+14. **ScrollTo**: This method scrolls to the element.
+15. **Clear**: This method clears the content of the element.
+16. **Highlight**: This method highlights the element in the UI.
+17. **SetFocusByJavascript**: This method sets the focus to the element using JavaScript.
+18. **ToString**: This method returns a string representation of the element, including its type, selector, and description.
+
+Each of these methods is virtual, meaning they can be overridden in derived classes to provide custom behavior.
+
+1. **WaitUntilElementEnabled**: This method waits until the element is enabled. It throws an exception if the condition is not met within the specified time.
+2. **WaitUntilElementVisible**: This method waits until the element is visible. It throws an exception if the condition is not met within the specified time.
+3. **WaitUntilElementExists**: This method waits until the element exists. It throws an exception if the condition is not met within the specified time.
+4. **WaitUntilElementCssDisplayed**: This method waits until the element is displayed according to CSS (i.e., display: none is not applied). It throws an exception if the condition is not met within the specified time.
+5. **WaitUntilElementInvisible**: This method waits until the element is not visible. It throws an exception if the condition is not met within the specified time.
+6. **WaitUntilElementClickable**: This method waits until the element is clickable. It throws an exception if the condition is not met within the specified time.
+7. **WaitUntilElementTextTrimEquals**: This method waits until the trimmed text of the element equals the specified text. It throws an exception if the condition is not met within the specified time.
+8. **WaitUntilElementTextStartsWith**: This method waits until the trimmed text of the element starts with the specified text. It throws an exception if the condition is not met within the specified time.
+9. **WaitUntilElementTextContains**: This method waits until the text of the element contains the specified text. It throws an exception if the condition is not met within the specified time.
+10. **WaitUntilElementHasSomeText**: This method waits until the element has some text. It throws an exception if the condition is not met within the specified time.
 Each of these methods has an overload that allows you to specify the total amount of time to wait (in seconds) to meet the condition. If the condition is not met within this time, the method will either return false or throw an exception, depending on the value of the throwExceptionWhenNotFound parameter.
 
 ## Table Control
