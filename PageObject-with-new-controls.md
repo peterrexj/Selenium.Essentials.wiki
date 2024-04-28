@@ -80,3 +80,30 @@ private TableControl _countryTable => new (_driver, By.CssSelector("table.sortab
  franceLink01.WaitAndClick(); //with any of the above option you perform other operations and in this case its waiting and clicking on the link
  WikiListPage._userTable.Click(francePosition, "Common and formal names", By.TagName("a")); //directly performing action on the element within a table cell found by a tag name or using any custom selector
 ```
+### CollectionControl 
+The CollectionControl class in the Selenium.Essentials namespace is a part of a Selenium WebDriver framework for automating browser actions. This class extends the BaseControl class and is used to interact with a collection of web elements on a webpage.
+Here's a brief summary of its key features:
+* Constructor: The class has multiple constructors that allow you to create a CollectionControl with different parameters. You can pass in a WebDriver instance, a selector (By), a parent control, a description, and flags for first available and excluding ID checks for XPath calculation. You can also pass in custom scroll actions.
+* TotalRaw and Total: These properties return the total number of elements matching the selector, including hidden ones. Total is kept for backward compatibility.
+* Item and VisibleItem: These methods return a control of a specified type at a given position in the UI. The VisibleItem method only considers visible elements.
+* FirstVisibleControl and FirstVisibleElement: These methods return the first visible control from the list.
+* Click, DoubleClick, Set, Get: These methods perform actions on the element at a given position. Click and DoubleClick perform click actions, Set sets a value to an element, and Get retrieves the value of an element.
+* FindPositionByText: This method finds the position of an element based on the text it contains.
+* WaitForMinimumOne, WaitForElementVisible, WaitForElementInvisible: These methods are used to wait until certain conditions are met. WaitForMinimumOne waits until at least one element appears, WaitForElementVisible waits until an element at a certain position is visible, and WaitForElementInvisible waits until an element at a certain position is removed from the UI.
+This class provides a convenient way to interact with collections of web elements in a Selenium WebDriver test, making it easier to write clean, readable tests.
+
+* CollectionControl (constructors): These are the constructors for creating a new instance of CollectionControl. They take in parameters like the WebDriver instance, the selector (By), a parent control, a description, and flags for first available and excluding ID checks for XPath calculation. You can also pass in custom scroll actions.
+* TotalRaw: This property returns the total number of elements matching the selector, including hidden ones.
+* Total: This property is kept for backward compatibility and also returns the total number of elements matching the selector.
+* Item: This method returns a control of a specified type at a given position in the UI.
+* VisibleItem: This method returns a control of a specified type at a given position in the UI, but only considers visible elements.
+* FirstVisibleControl: This method returns the first visible control from the list.
+* FirstVisibleElement: This method returns the first visible control from the list, specifically of type WebControl.
+* Click: This method performs a click action on the element at a given position.
+* DoubleClick: This method performs a double-click action on the element at a given position.
+* Set: This method sets a value to an element at a given position.
+* Get: This method has two overloads. One retrieves the value of an element at a given position. The other retrieves the values of all the elements available in the UI matching the selector.
+* FindPositionByText: This method finds the position of an element based on the text it contains.
+* WaitForMinimumOne: This method waits until at least one element appears.
+* WaitForElementVisible: This method waits until an element at a certain position is visible.
+* WaitForElementInvisible: This method waits until an element at a certain position is removed from the UI.
