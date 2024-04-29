@@ -91,27 +91,43 @@ Key features of the TableControl class include:
 * Header, Body, and Footer Access: It provides methods like GetHeaderControl, GetBodyControl, and GetFooterControl to interact with specific parts of the table.
 This class is a powerful tool for automating interactions with complex HTML tables during web testing.
 
-The example below is from Wikipedia and using a page which has list of countries. The objective is to find country "France" and click on the link (navigate) from a table on that page
+The example below is from the website Wikipedia and using a page which has list of countries. The objective is to find the country "France" and click on the link (navigate) from a table on that page
 
-Assumption:
-* using PageObjectModel and the page contains the Table control
-* the control is private and should control its operations using public methods (following page object model)
+Assumptions:
+* using Page Object Model and the page contains the Table control
+* the control is private and should have public methods to perform the operations (following page object model)
 * each operation(s) in the below example should be encapsulated into its own methods
 * this is the page used in the example https://en.wikipedia.org/wiki/List_of_sovereign_states
+* the below example is exposing the control directly out of the page and performing action directly on it, which should not be the case and this is just for demo purpose ONLY!
 ```c#
 private TableControl _countryTable => new (_driver, By.CssSelector("table.sortable.wikitable.jquery-tablesorter"));
 ```
 * even though the above example shows private control, the below code works as it was converted to public, but please use private and appropriate methods for specific actions
 ```c#
- WikiListPage._userTable.WaitForTableLoadComplete(); //waits for the table to complete its loading and appear (can be overriden)
- var colNames = WikiListPage._userTable.ColumnNames; //get the list of column names
- var francePosition = WikiListPage._userTable.GetRowPosition("Common and formal names", "France – French Republic", exactMatch: false); //find the position of the France with exact match is false, the reason being it has whitespaces before and after the text
- var franceLink01 = WikiListPage._userTable.GetBodyControl<WebControl>("Common and formal names", francePosition, "//a"); //one of the option to get a control on the France link using xapth
- var franceLink02 = WikiListPage._userTable.Item(francePosition, "Common and formal names", By.TagName("a")); //another option to get a control reference using any selector and in this case by tag name
- var franceLink03 = WikiListPage._userTable.Item<Link>(francePosition, "Common and formal names", By.TagName("a")); //another option
+//waits for the table to complete its loading and appear (can be overriden)
+ WikiListPage._userTable.WaitForTableLoadComplete(); 
 
- franceLink01.WaitAndClick(); //with any of the above option you perform other operations and in this case its waiting and clicking on the link
- WikiListPage._userTable.Click(francePosition, "Common and formal names", By.TagName("a")); //directly performing action on the element within a table cell found by a tag name or using any custom selector
+//get the list of column names
+ var colNames = WikiListPage._userTable.ColumnNames; 
+
+//find the position of the France with exact match is false, the reason being it has whitespaces before and after the text
+ var francePosition = WikiListPage._userTable.GetRowPosition("Common and formal names", "France – French Republic", exactMatch: false); 
+
+//one of the option to get a control on the France link using xapth
+ var franceLink01 = WikiListPage._userTable.GetBodyControl<WebControl>("Common and formal names", francePosition, "//a"); 
+
+//another option to get a control reference using any selector and in this case by tag name
+ var franceLink02 = WikiListPage._userTable.Item(francePosition, "Common and formal names", By.TagName("a")); 
+
+//another option to get the control
+ var franceLink03 = WikiListPage._userTable.Item<Link>(francePosition, "Common and formal names", By.TagName("a")); 
+
+//with any of the above option you perform other operations and in this case its waiting and clicking on the link
+ franceLink01.WaitAndClick(); 
+
+//click can also be performed as below
+//directly performing action on the element within a table cell found by a tag name or using any custom selector
+ WikiListPage._userTable.Click(francePosition, "Common and formal names", By.TagName("a")); 
 ```
 ## CollectionControl 
 The CollectionControl class in the Selenium.Essentials namespace is a part of a Selenium WebDriver framework for automating browser actions. This class extends the BaseControl class and is used to interact with a collection of web elements on a webpage.
